@@ -1,0 +1,33 @@
+package com.paymentgateway.dto;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+public class PaymentResponse {
+    private Long id;
+    private String transactionId;
+    private String customerName;
+    private String customerEmail;
+    private BigDecimal amount;
+    private String currency;
+    private String paymentMethod;
+    private String paymentStatus;
+    private LocalDateTime paymentDate;
+    private String description;
+    private String cardLastFourDigits;
+    private String billingAddress;
+    private String upiId;  // Add this field
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
+    
+    // Getters and Setters
+    public String getUpiId() {
+        return upiId;
+    }
+    
+    public void setUpiId(String upiId) {
+        this.upiId = upiId;
+    }
+    
+    // ... rest of your existing getters/setters
+}

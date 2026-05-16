@@ -1,0 +1,16 @@
+spring.application.name=PG_Gateway
+# DataSource Configuration
+spring.datasource.url=jdbc:mysql://localhost:3306/payment_gateway_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+spring.datasource.username=root
+spring.datasource.password=ABHI
+# No driver-class-name needed for modern Spring Boot
+
+# JPA Configuration
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+# Removed explicit dialect to allow Hibernate 6 auto-detection
+
+# Logging
+logging.level.org.hibernate.SQL=DEBUG
+logging.level.org.hibernate.type.descriptor.sql.BasicBinder=TRACE

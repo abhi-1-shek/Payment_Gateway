@@ -1,0 +1,16 @@
+spring.application.name=PG_Gateway
+# 1. Connection String - Added 'createDatabaseIfNotExist' to be safe
+spring.datasource.url=jdbc:mysql://localhost:3306/payment_gateway_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+spring.datasource.username=root
+spring.datasource.password=ABHI
+
+# 2. Let Spring Boot 3 handle the driver automatically
+# (Remove the spring.datasource.driver-class-name line)
+
+# 3. Hibernate 6 Settings (Spring Boot 3.x)
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+
+# IMPORTANT: Remove 'spring.jpa.database-platform' and 'hibernate.dialect'
+# Hibernate 6 will auto-detect 'org.hibernate.dialect.MySQLDialect'

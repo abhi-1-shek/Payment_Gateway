@@ -1,0 +1,45 @@
+@Override
+public PaymentResponse createPayment(PaymentRequest paymentRequest) {
+    // Check if transaction ID already exists
+    if (paymentRepository.findByTransactionId(paymentRequest.getTransactionId()).isPresent()) {
+        throw new RuntimeException("Transaction ID already exists: " + paymentRequest.getTransactionId());
+    }
+    
+    Payment payment = new Payment(
+        paymentRequest.getTransactionId(),
+        paymentRequest.getCustomerName(),
+        paymentRequest.getCustomerEmail(),
+        paymentRequest.getAmount(),
+        paymentRequest.getCurrency(),
+        paymentRequest.getPaymentMethod(),
+        paymentRequest.getPaymentStatus(),
+        paymentRequest.getPaymentDate(),
+        paymentRequest.getDescription(),
+        paymentRequest.getCardLastFourDigits(),
+        paymentRequest.getBillingAddress(),
+        paymentRequest.getUpiId()  // Add this
+    );
+    
+    Payment savedPayment = paymentRepository.save(payment);
+    return convertToResponse(savedPayment);
+}
+
+private PaymentResponse convertToResponse(Payment payment) {
+    PaymentResponse response = new PaymentResponse();
+    response.setId(payment.getId());
+    response.setTransactionId(payment.getTransactionId());
+    response.setCustomerName(payment.getCustomerName());
+    response.setCustomerEmail(payment.getCustomerEmail());
+    response.setAmount(payment.getAmount());
+    response.setCurrency(payment.getCurrency());
+    response.setPaymentMethod(payment.getPaymentMethod());
+    response.setPaymentStatus(payment.getPaymentStatus());
+    response.setPaymentDate(payment.getPaymentDate());
+    response.setDescription(payment.getDescription());
+    response.setCardLastFourDigits(payment.getCardLastFourDigits());
+    response.setBillingAddress(payment.getBillingAddress());
+    response.setUpiId(payment.getUpiId());  // Add this
+    response.setCreatedAt(payment.getCreatedAt());
+    response.setUpdatedAt(payment.getUpdatedAt());
+    return response;
+}
